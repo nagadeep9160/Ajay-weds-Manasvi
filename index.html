@@ -377,30 +377,26 @@
     <div class="fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)]">
         <div class="bg-banarasiCrimson/95 backdrop-blur-md border border-templeGold/80 rounded-full px-3.5 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.45)] flex items-center gap-2.5 sm:gap-3 text-brightGold">
             
-            <button id="audioPlayPauseBtn" onclick="toggleAudioPlayback()" aria-label="Play or Pause Wedding Music" class="w-9 h-9 rounded-full bg-gradient-to-br from-brightGold to-templeGold text-banarasiCrimson flex items-center justify-center shadow hover:scale-105 transition-transform shrink-0 cursor-pointer">
+            <!-- Play / Pause Circle Button -->
+            <button id="audioPlayPauseBtn" onclick="toggleAudioPlayback()" aria-label="Play or Pause Instrumental Music" class="w-9 h-9 rounded-full bg-gradient-to-br from-brightGold to-templeGold text-banarasiCrimson flex items-center justify-center shadow hover:scale-105 transition-transform shrink-0 cursor-pointer">
                 <svg id="playIconSvg" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 <svg id="pauseIconSvg" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             </button>
 
+            <!-- Track Info -->
             <div class="flex flex-col leading-tight pr-1">
                 <span id="audioTrackTitle" class="font-playfair text-[11px] sm:text-xs font-bold text-brightGold tracking-wide">
-                    Mangala Vadya • Wedding Music
+                    Andhra Mangala Vadya • Pelli Melam
                 </span>
-                <div class="flex items-center gap-2">
-                    <span id="audioStatusLabel" class="text-[10px] sm:text-[11px] text-templeGold">
-                        wedding-music.mp3
-                    </span>
-                    <span class="text-templeGold/40 text-[10px]">|</span>
-                    <label for="customSongInput" class="text-[10px] sm:text-[11px] text-brightGold/90 hover:text-white underline cursor-pointer">
-                        Test MP3 🎵
-                    </label>
-                    <input id="customSongInput" type="file" accept="audio/*" onchange="loadLocalWeddingMP3(event)" class="hidden">
-                </div>
+                <span class="text-[10px] sm:text-[11px] text-templeGold/90 font-telugu">
+                    శుభ మంగళ వాయిద్యం
+                </span>
             </div>
 
-            <div class="hidden sm:flex items-center gap-1.5 pl-1 border-l border-templeGold/30">
-                <svg class="w-3.5 h-3.5 text-templeGold" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
-                <input id="volumeSlider" type="range" min="0" max="100" value="80" oninput="updateMasterVolume(this.value)" aria-label="Music Volume" class="gold-slider w-16">
+            <!-- Volume Slider -->
+            <div class="flex items-center gap-1.5 pl-2 border-l border-templeGold/30">
+                <svg class="w-3.5 h-3.5 text-templeGold shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                <input id="volumeSlider" type="range" min="0" max="100" value="75" oninput="updateMasterVolume(this.value)" aria-label="Music Volume" class="gold-slider w-14 sm:w-16">
             </div>
         </div>
     </div>
@@ -860,99 +856,75 @@
     <!-- ===================================================================== -->
     <!-- JAVASCRIPT: COMPLETE INVITATION INTERACTIVITY & GITHUB MP3 PLAYER     -->
     <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: GATEFOLD REVEAL, HOSTED WEDDING AUDIO, COUNTDOWN & TOOLS  -->
+    <!-- ===================================================================== -->
     <script>
         /* -------------------------------------------------------------------
-         * 1. SAFE TOAST MESSAGE SYSTEM (NO alert() OR confirm())
+         * 1. SAFE TOAST MESSAGE SYSTEM
          * ------------------------------------------------------------------- */
-        let toastTimer = null;
+        let toastTimeout = null;
         function showToast(message) {
             const box = document.getElementById('toastBox');
-            const textEl = document.getElementById('toastText');
-            if (!box || !textEl) return;
-
-            textEl.textContent = message;
+            const text = document.getElementById('toastText');
+            if (!box || !text) return;
+            text.textContent = message;
             box.classList.remove('opacity-0', '-translate-y-3');
             box.classList.add('opacity-100', 'translate-y-0');
-
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
                 box.classList.remove('opacity-100', 'translate-y-0');
                 box.classList.add('opacity-0', '-translate-y-3');
-            }, 3400);
+            }, 3200);
         }
 
         /* -------------------------------------------------------------------
-         * 2. VELVET & GOLD-LEAF GATEFOLD CURTAIN REVEAL
+         * 2. GATEFOLD CURTAIN REVEAL
          * ------------------------------------------------------------------- */
         function openRoyalGate() {
             const overlay = document.getElementById('gatefoldOverlay');
             if (overlay) {
                 overlay.classList.add('opened');
             }
-            // Start playing ./wedding-music.mp3 on user gesture
             startAuspiciousRaga();
         }
 
         /* -------------------------------------------------------------------
-         * 3. HOSTED GITHUB / NETLIFY MP3 WEDDING AUDIO PLAYER
-         *    Automatically plays "./wedding-music.mp3" from your GitHub repo!
+         * 3. HOSTED WEDDING AUDIO PLAYER (PLAYS ./wedding-music.mp3 ONLY)
          * ------------------------------------------------------------------- */
-        const HOSTED_WEDDING_MP3 = './wedding-music.mp3';
-
         class HostedWeddingAudioPlayer {
             constructor() {
                 this.isPlaying = false;
-                this.volume = 0.80;
-                this.audio = new Audio(HOSTED_WEDDING_MP3);
+                this.volume = 0.75;
+                this.audio = new Audio('./wedding-music.mp3');
                 this.audio.loop = true;
                 this.audio.preload = 'auto';
                 this.audio.volume = this.volume;
 
-                this.audio.addEventListener('error', () => {
-                    const statusEl = document.getElementById('audioStatusLabel');
-                    if (statusEl) {
-                        statusEl.textContent = 'Upload wedding-music.mp3 to GitHub';
+                this.audio.addEventListener('ended', () => {
+                    if (this.isPlaying) {
+                        this.audio.currentTime = 0;
+                        this.audio.play().catch(() => {});
                     }
                 });
             }
 
-            loadLocalFile(file) {
-                if (!file) return;
-                this.audio.pause();
-                const blobUrl = URL.createObjectURL(file);
-                this.audio = new Audio(blobUrl);
-                this.audio.loop = true;
-                this.audio.volume = this.volume;
-
-                const cleanName = file.name.replace(/\.[^/.]+$/, '');
-                const titleEl = document.getElementById('audioTrackTitle');
-                const statusEl = document.getElementById('audioStatusLabel');
-                if (titleEl) titleEl.textContent = '🎵 ' + cleanName.slice(0, 28);
-                if (statusEl) statusEl.textContent = 'Local Preview';
-
-                this.isPlaying = false;
-                this.start();
-                showToast('Playing: ' + cleanName);
-            }
-
-            start() {
+            async start() {
                 if (this.isPlaying) return;
-                this.audio.volume = this.volume;
-                this.audio.play()
-                    .then(() => {
-                        this.isPlaying = true;
-                        updatePlayerUI(true);
-                    })
-                    .catch(() => {
-                        this.isPlaying = false;
-                        updatePlayerUI(false);
-                        showToast('Upload wedding-music.mp3 in GitHub or tap Test MP3');
-                    });
+                this.isPlaying = true;
+                updatePlayerUI(true);
+
+                try {
+                    this.audio.volume = this.volume;
+                    await this.audio.play();
+                } catch (err) {
+                    this.isPlaying = false;
+                    updatePlayerUI(false);
+                }
             }
 
             stop() {
-                this.audio.pause();
                 this.isPlaying = false;
+                this.audio.pause();
                 updatePlayerUI(false);
             }
 
@@ -962,38 +934,31 @@
             }
         }
 
-        const ragaPlayer = new HostedWeddingAudioPlayer();
+        const weddingAudioPlayer = new HostedWeddingAudioPlayer();
 
         function startAuspiciousRaga() {
-            ragaPlayer.start();
+            weddingAudioPlayer.start();
         }
 
         function toggleAudioPlayback() {
-            if (ragaPlayer.isPlaying) {
-                ragaPlayer.stop();
+            if (weddingAudioPlayer.isPlaying) {
+                weddingAudioPlayer.stop();
                 showToast('Wedding Music Paused');
             } else {
-                ragaPlayer.start();
-            }
-        }
-
-        function loadLocalWeddingMP3(event) {
-            const file = event.target && event.target.files ? event.target.files[0] : null;
-            if (file) {
-                ragaPlayer.loadLocalFile(file);
+                weddingAudioPlayer.start();
+                showToast('Playing Andhra Mangala Vadya');
             }
         }
 
         function updateMasterVolume(sliderVal) {
             const normalized = Math.max(0, Number(sliderVal) / 100);
-            ragaPlayer.setVolume(normalized);
+            weddingAudioPlayer.setVolume(normalized);
         }
 
         function updatePlayerUI(playing) {
             const playIcon = document.getElementById('playIconSvg');
             const pauseIcon = document.getElementById('pauseIconSvg');
             if (!playIcon || !pauseIcon) return;
-
             if (playing) {
                 playIcon.classList.add('hidden');
                 pauseIcon.classList.remove('hidden');
@@ -1004,83 +969,101 @@
         }
 
         /* -------------------------------------------------------------------
-         * 4. BILINGUAL LANGUAGE SWITCHER (BILINGUAL / తెలుగు / ENGLISH)
+         * 4. BILINGUAL LANGUAGE SWITCHER (BOTH / TELUGU / ENGLISH)
          * ------------------------------------------------------------------- */
         function setLanguage(mode) {
             document.body.setAttribute('data-lang', mode);
-            ['both', 'te', 'en'].forEach((id) => {
-                const btn = document.getElementById('lang-btn-' + id);
+            const modes = ['both', 'te', 'en'];
+            modes.forEach(m => {
+                const btn = document.getElementById('lang-btn-' + m);
                 if (!btn) return;
-                if (id === mode) {
-                    btn.classList.add('bg-templeGold', 'text-banarasiCrimson', 'shadow', 'font-semibold');
-                    btn.classList.remove('text-brightGold');
+                if (m === mode) {
+                    btn.className = 'px-3 py-1 rounded-full font-semibold bg-templeGold text-banarasiCrimson shadow transition-all cursor-pointer';
                 } else {
-                    btn.classList.remove('bg-templeGold', 'text-banarasiCrimson', 'shadow', 'font-semibold');
-                    btn.classList.add('text-brightGold');
+                    btn.className = 'px-3 py-1 rounded-full text-brightGold hover:text-white transition-all cursor-pointer ' + (m === 'te' ? 'font-telugu' : 'font-playfair');
                 }
             });
+            const labels = {
+                both: 'Showing Telugu & English',
+                te: 'తెలుగు భాష ఎంచుకోబడింది',
+                en: 'Showing English Only'
+            };
+            showToast(labels[mode] || 'Language Updated');
         }
 
         /* -------------------------------------------------------------------
-         * 5. LIVE COUNTDOWN TIMER TO DEC 3, 2026 AT 8:30 AM IST
+         * 5. LIVE COUNTDOWN TIMER TO DEC 3, 2026 (08:30 AM IST)
          * ------------------------------------------------------------------- */
-        function startCountdown() {
-            const targetDate = new Date('2026-12-03T08:30:00+05:30').getTime();
+        const weddingTargetDate = new Date('2026-12-03T08:30:00+05:30').getTime();
 
-            function updateTimer() {
-                const now = Date.now();
-                const diff = Math.max(0, targetDate - now);
+        function updateCountdownTimer() {
+            const now = Date.now();
+            const diff = Math.max(0, weddingTargetDate - now);
 
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const minutes = Math.floor((diff / (1000 * 60)) % 60);
-                const seconds = Math.floor((diff / 1000) % 60);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
 
-                const dEl = document.getElementById('cd-days');
-                const hEl = document.getElementById('cd-hours');
-                const mEl = document.getElementById('cd-minutes');
-                const sEl = document.getElementById('cd-seconds');
+            const dEl = document.getElementById('cd-days');
+            const hEl = document.getElementById('cd-hours');
+            const mEl = document.getElementById('cd-minutes');
+            const sEl = document.getElementById('cd-seconds');
 
-                if (dEl) dEl.textContent = String(days).padStart(2, '0');
-                if (hEl) hEl.textContent = String(hours).padStart(2, '0');
-                if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
-                if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
-            }
-
-            updateTimer();
-            setInterval(updateTimer, 1000);
+            if (dEl) dEl.textContent = String(days).padStart(2, '0');
+            if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+            if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+            if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
         }
+        updateCountdownTimer();
+        setInterval(updateCountdownTimer, 1000);
 
         /* -------------------------------------------------------------------
-         * 6. SAVE TO CALENDAR (.ICS), COPY VENUE & WHATSAPP SHARE
+         * 6. CALENDAR (.ICS), WHATSAPP SHARE & CLIPBOARD HELPERS
          * ------------------------------------------------------------------- */
         function downloadCalendarICS() {
-            const icsContent = [
+            const icsLines = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
-                'PRODID:-//Jangli Family Wedding//EN',
+                'PRODID:-//Jangli Family Wedding//Invitation//EN',
                 'BEGIN:VEVENT',
-                'UID:ajay-weds-manasvi-20261203@jangliwedding',
-                'DTSTAMP:20261130T080000Z',
                 'DTSTART:20261203T030000Z',
-                'DTEND:20261203T053000Z',
-                'SUMMARY:Wedding: Jangli Ajay Kumar & Manasvi',
-                'DESCRIPTION:Sumuhurtham: 8:30 AM to 9:10 AM. Sri Bugga Sangameshwara Swamy Temple, near Maddikera, Kurnool District.',
-                'LOCATION:Sri Bugga Sangameshwara Swamy Temple, Maddikera, Kurnool District, Andhra Pradesh',
+                'DTEND:20261203T043000Z',
+                'SUMMARY:Jangli Ajay Kumar & Manasvi Wedding (Sumuhurtham)',
+                'LOCATION:Sri Bugga Sangameshwara Swamy Temple, Near Maddikera, Kurnool District, Andhra Pradesh',
+                'DESCRIPTION:Sri Garjilingeshwara Swamy Prasannah! Cordially invited by Smt. Jangli Bhagyamma & Late Sri Jangli Virupakshi. Arrival: Dec 2, 2026 morning. Sumuhurtham: Dec 3, 2026 (8:30 AM - 9:10 AM).',
                 'END:VEVENT',
                 'END:VCALENDAR'
             ].join('\r\n');
 
-            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Ajay-Kumar-Weds-Manasvi.ics';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Ajay-Weds-Manasvi-Wedding.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
             URL.revokeObjectURL(url);
-            showToast('Calendar invite downloaded!');
+            showToast('Wedding Date Saved to Calendar!');
+        }
+
+        function shareInvitationWhatsApp() {
+            const liveInviteUrl = 'https://nagadeep9160.github.io/Ajay-weds-Manasvi/';
+            const shareText = [
+                'శ్రీ గర్జిలింగేశ్వర స్వామి ప్రసన్నః శుభమస్తు!!',
+                '*జంగ్లి వారి పెండ్లిపిలుపు — వివాహ ఆహ్వాన పత్రిక*',
+                '',
+                '*Chi. Jangli Ajay Kumar* & *Chi. Kum. Sow. Manasvi*',
+                '📅 *Sumuhurtham:* Thursday, Dec 3, 2026 (8:30 AM – 9:10 AM)',
+                '📍 *Venue:* Sri Bugga Sangameshwara Swamy Temple, Near Maddikera, Kurnool Dist.',
+                '',
+                '🔗 View Digital Invitation:',
+                liveInviteUrl
+            ].join('\n');
+
+            const waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
 
         function copyVenueText() {
@@ -1091,101 +1074,73 @@
             tempInput.select();
             try {
                 document.execCommand('copy');
-                showToast('Temple address copied to clipboard!');
+                showToast('Temple Address Copied!');
             } catch (e) {
-                showToast('Address: ' + address);
+                showToast('Unable to copy address');
             }
             document.body.removeChild(tempInput);
         }
 
-        function shareInvitationWhatsApp() {
-            const shareText = [
-                '🙏 *శ్రీ గర్జిలింగేశ్వర స్వామి ప్రసన్నః* 🙏',
-                '*జంగ్లి వారి పెండ్లిపిలుపు — వివాహ ఆహ్వాన పత్రిక*',
-                '',
-                'వరుడు: *చి॥ జంగ్లి అజయ్‌కుమార్*',
-                'వధువు: *చి॥ కు॥ సౌ॥ మానస్వి*',
-                '',
-                '📅 *శుభ ముహూర్తం:* తేది 03-12-2026 గురువారం, ఉదయం 8:30 నుండి 9:10 వరకు',
-                '📍 *కళ్యాణ వేదిక:* శ్రీ బుగ్గసంఘమేశ్వర స్వామి దేవాలయం, మద్దికెల సమీపంలో, కర్నూలు జిల్లా.',
-                '',
-                '🔗 ఆహ్వాన పత్రిక చూడండి:',
-                window.location.href
-            ].join('\n');
-
-            const waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText);
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
-        }
-
         /* -------------------------------------------------------------------
-         * 7. FLOATING GOLDEN PETALS & SCROLL REVEAL ANIMATIONS
+         * 7. FLOATING GOLDEN PETALS & SCROLL REVEAL INITIALIZATION
          * ------------------------------------------------------------------- */
         function initFloatingPetals() {
             const canvas = document.getElementById('petalsCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
 
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            resizeCanvas();
-            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
 
             const particles = Array.from({ length: 28 }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: 2 + Math.random() * 3.5,
-                speedY: 0.35 + Math.random() * 0.65,
-                speedX: -0.3 + Math.random() * 0.6,
-                angle: Math.random() * Math.PI * 2,
-                spin: (Math.random() - 0.5) * 0.03,
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.6 + 1.2,
+                vy: Math.random() * 0.55 + 0.25,
+                vx: (Math.random() - 0.5) * 0.4,
+                alpha: Math.random() * 0.5 + 0.25,
                 isGold: Math.random() > 0.35
             }));
 
-            function animatePetals() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
                 for (const p of particles) {
-                    p.y += p.speedY;
-                    p.x += p.speedX + Math.sin(p.angle) * 0.25;
-                    p.angle += p.spin;
-
-                    if (p.y > canvas.height + 10) {
+                    p.y += p.vy;
+                    p.x += p.vx + Math.sin(p.y * 0.012) * 0.25;
+                    if (p.y > height + 10) {
                         p.y = -10;
-                        p.x = Math.random() * canvas.width;
+                        p.x = Math.random() * width;
                     }
-                    if (p.x > canvas.width + 10) p.x = -10;
-                    if (p.x < -10) p.x = canvas.width + 10;
-
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.angle);
-                    ctx.fillStyle = p.isGold ? 'rgba(212, 175, 55, 0.42)' : 'rgba(229, 159, 28, 0.35)';
                     ctx.beginPath();
-                    ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.isGold
+                        ? `rgba(212, 175, 55, ${p.alpha})`
+                        : `rgba(229, 159, 28, ${p.alpha * 0.85})`;
                     ctx.fill();
-                    ctx.restore();
                 }
-                requestAnimationFrame(animatePetals);
+                requestAnimationFrame(animate);
             }
-            animatePetals();
+            animate();
         }
 
         function initScrollReveal() {
-            const items = document.querySelectorAll('.reveal');
+            const revealEls = document.querySelectorAll('.reveal');
             const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
+                entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
                     }
                 });
             }, { threshold: 0.12 });
 
-            items.forEach((el) => observer.observe(el));
+            revealEls.forEach(el => observer.observe(el));
         }
 
         window.addEventListener('load', () => {
-            startCountdown();
             initFloatingPetals();
             initScrollReveal();
         });
