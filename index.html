@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="te" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>జంగ్లి వారి పెండ్లిపిలుపు | Jangli Ajay Kumar & Manasvi — Wedding Invitation</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Royal Serif & Traditional Telugu Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Serif+Telugu:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        banarasiCrimson: '#3D0303',
+                        royalMaroon: '#5E0707',
+                        kanchiRed: '#7A0C0C',
+                        templeGold: '#D4AF37',
+                        brightGold: '#F7E7A9',
+                        antiqueGold: '#996515',
+                        sandalIvory: '#FCF8F0',
+                        parchment: '#F5ECDC',
+                        turmeric: '#E59F1C'
+                    },
+                    fontFamily: {
+                        cinzel: ['"Cinzel Decorative"', 'serif'],
+                        playfair: ['"Playfair Display"', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        telugu: ['"Noto Serif Telugu"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+         * KANCHIPURAM SILK & ZARI GOLD FOIL DESIGN SYSTEM
+         * ===================================================================== */
+        body {
+            background-color: #FCF8F0;
+            color: #2D0404;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 50% 100%, rgba(122, 12, 12, 0.08) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.035) 0px, rgba(212, 175, 55, 0.035) 1px, transparent 1px, transparent 14px),
+                repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.035) 0px, rgba(212, 175, 55, 0.035) 1px, transparent 1px, transparent 14px);
+        }
+
+        /* Woven Banarasi Silk Texture */
+        .banarasi-silk {
+            background-color: #3D0303;
+            background-image: 
+                radial-gradient(circle at 50% 35%, rgba(138, 16, 16, 0.85) 0%, rgba(61, 3, 3, 0.96) 68%, #220101 100%),
+                repeating-linear-gradient(0deg, rgba(212, 175, 55, 0.04) 0px, rgba(212, 175, 55, 0.04) 1px, transparent 1px, transparent 6px),
+                repeating-linear-gradient(90deg, rgba(212, 175, 55, 0.04) 0px, rgba(212, 175, 55, 0.04) 1px, transparent 1px, transparent 6px);
+        }
+
+        /* Embossed Metallic Gold Foil Typography */
+        .gold-foil {
+            background: linear-gradient(135deg, #B38728 0%, #FCF6BA 22%, #D4AF37 48%, #FBF5B7 75%, #996515 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.45));
+        }
+
+        .gold-foil-dark {
+            background: linear-gradient(135deg, #6E4706 0%, #B38728 35%, #4F3102 68%, #996515 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Double Gold-Filigree Parchment Frame */
+        .filigree-card {
+            position: relative;
+            background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE0 100%);
+            border: 1.5px solid #D4AF37;
+            box-shadow: 
+                inset 0 0 0 5px #FCF8F0,
+                inset 0 0 0 6.5px rgba(212, 175, 55, 0.55),
+                0 18px 45px rgba(61, 3, 3, 0.12);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .filigree-card-crimson {
+            position: relative;
+            background: linear-gradient(160deg, #520505 0%, #330202 100%);
+            border: 1.5px solid #D4AF37;
+            box-shadow: 
+                inset 0 0 0 5px #3B0303,
+                inset 0 0 0 6.5px rgba(247, 231, 169, 0.4),
+                0 22px 55px rgba(0, 0, 0, 0.5);
+        }
+
+        /* =====================================================================
+         * VELVET & GOLD-LEAF GATEFOLD CURTAIN ENTRANCE
+         * ===================================================================== */
+        #gatefoldOverlay {
+            transition: opacity 1.1s ease, visibility 1.1s ease;
+        }
+        #gatefoldOverlay.opened {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .curtain-left, .curtain-right {
+            transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: transform;
+        }
+        #gatefoldOverlay.opened .curtain-left {
+            transform: translateX(-102%);
+        }
+        #gatefoldOverlay.opened .curtain-right {
+            transform: translateX(102%);
+        }
+        #gateCenterSeal {
+            transition: transform 0.6s ease, opacity 0.5s ease;
+        }
+        #gatefoldOverlay.opened #gateCenterSeal {
+            transform: scale(1.25);
+            opacity: 0;
+        }
+
+        /* Temple Bell Gentle Sway */
+        @keyframes bellSway {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+        .animate-bell-left {
+            transform-origin: 50% 0%;
+            animation: bellSway 4.2s ease-in-out infinite;
+        }
+        .animate-bell-right {
+            transform-origin: 50% 0%;
+            animation: bellSway 4.2s ease-in-out infinite reverse;
+        }
+
+        /* Rotating Sacred Mandala */
+        @keyframes spinMandala {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-mandala {
+            animation: spinMandala 110s linear infinite;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Luxury Shimmer Buttons */
+        .btn-gold-foil {
+            background: linear-gradient(135deg, #F7E7A9 0%, #D4AF37 50%, #AA771C 100%);
+            color: #2B0101;
+            border: 1px solid #FFF7D6;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.38);
+            transition: all 0.3s ease;
+        }
+        .btn-gold-foil:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.07);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.55);
+        }
+
+        .btn-crimson-zari {
+            background: linear-gradient(135deg, #630707 0%, #3D0303 100%);
+            color: #F7E7A9;
+            border: 1.5px solid #D4AF37;
+            box-shadow: 0 8px 22px rgba(61, 3, 3, 0.25);
+            transition: all 0.3s ease;
+        }
+        .btn-crimson-zari:hover {
+            background: linear-gradient(135deg, #D4AF37 0%, #AA771C 100%);
+            color: #260101;
+            transform: translateY(-2px);
+        }
+
+        /* Language Toggle Visibility */
+        body[data-lang="te"] .lang-en { display: none !important; }
+        body[data-lang="en"] .lang-te { display: none !important; }
+
+        /* Custom Range Slider for Audio Volume */
+        input[type="range"].gold-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(212, 175, 55, 0.3);
+            height: 4px;
+            border-radius: 999px;
+        }
+        input[type="range"].gold-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #F7E7A9;
+            border: 2px solid #D4AF37;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body data-lang="both" class="font-cormorant antialiased selection:bg-templeGold selection:text-banarasiCrimson">
+
+    <!-- Floating Golden Petals & Zari Sparkles Canvas -->
+    <canvas id="petalsCanvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
+
+    <!-- Custom Toast Notification -->
+    <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-500 transform -translate-y-3">
+        <div class="bg-banarasiCrimson/95 backdrop-blur-md text-brightGold border border-templeGold px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-telugu">
+            <span class="text-templeGold">✦</span>
+            <span id="toastText">Notification</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. VELVET & GOLD-LEAF GATEFOLD CURTAIN ENTRANCE                       -->
+    <!-- ===================================================================== -->
+    <div id="gatefoldOverlay" class="fixed inset-0 z-50 flex overflow-hidden">
+        
+        <!-- Left Velvet & Gold Zari Door -->
+        <div class="curtain-left w-1/2 h-full banarasi-silk border-r-2 border-templeGold relative flex flex-col justify-between p-4 sm:p-8 shadow-[10px_0_40px_rgba(0,0,0,0.8)]">
+            <div class="absolute inset-3 sm:inset-5 border border-templeGold/50 pointer-events-none"></div>
+            
+            <div class="relative z-10 flex justify-between items-start pt-2 px-2 sm:px-6">
+                <svg class="w-10 h-32 sm:w-14 sm:h-48 text-templeGold/40" viewBox="0 0 60 200" fill="currentColor">
+                    <rect x="10" y="0" width="40" height="10" rx="2"/>
+                    <rect x="15" y="12" width="30" height="8"/>
+                    <rect x="20" y="22" width="20" height="150"/>
+                    <circle cx="30" cy="60" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="30" cy="130" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <rect x="12" y="175" width="36" height="12"/>
+                </svg>
+
+                <svg class="w-12 h-24 sm:w-16 sm:h-32 text-templeGold animate-bell-left drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]" viewBox="0 0 64 120" fill="none" stroke="currentColor">
+                    <line x1="32" y1="0" x2="32" y2="38" stroke-width="2.5" stroke-dasharray="3 2"/>
+                    <circle cx="32" cy="42" r="5" fill="#D4AF37"/>
+                    <path d="M18 78 C18 54, 46 54, 46 78 L54 90 H10 L18 78 Z" fill="url(#bellGoldGrad)" stroke="#F7E7A9" stroke-width="1.5"/>
+                    <circle cx="32" cy="94" r="4.5" fill="#F7E7A9"/>
+                    <defs>
+                        <linearGradient id="bellGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#F7E7A9"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#8A5A00"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <div class="my-auto flex justify-end pr-1 opacity-25 pointer-events-none">
+                <svg class="w-36 h-72 sm:w-56 sm:h-96 text-templeGold" viewBox="0 0 100 200" fill="none" stroke="currentColor">
+                    <path d="M100 10 A90 90 0 0 0 100 190" stroke-width="1.5"/>
+                    <path d="M100 30 A70 70 0 0 0 100 170" stroke-width="1" stroke-dasharray="3 3"/>
+                    <path d="M100 50 A50 50 0 0 0 100 150" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <div class="text-right pr-2 sm:pr-6 pb-2">
+                <p class="font-telugu text-xs sm:text-sm text-templeGold/80">శ్రీరస్తు • శుభమస్తు</p>
+            </div>
+        </div>
+
+        <!-- Right Velvet & Gold Zari Door -->
+        <div class="curtain-right w-1/2 h-full banarasi-silk border-l-2 border-templeGold relative flex flex-col justify-between p-4 sm:p-8 shadow-[-10px_0_40px_rgba(0,0,0,0.8)]">
+            <div class="absolute inset-3 sm:inset-5 border border-templeGold/50 pointer-events-none"></div>
+            
+            <div class="relative z-10 flex justify-between items-start pt-2 px-2 sm:px-6">
+                <svg class="w-12 h-24 sm:w-16 sm:h-32 text-templeGold animate-bell-right drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)]" viewBox="0 0 64 120" fill="none" stroke="currentColor">
+                    <line x1="32" y1="0" x2="32" y2="38" stroke-width="2.5" stroke-dasharray="3 2"/>
+                    <circle cx="32" cy="42" r="5" fill="#D4AF37"/>
+                    <path d="M18 78 C18 54, 46 54, 46 78 L54 90 H10 L18 78 Z" fill="url(#bellGoldGrad)" stroke="#F7E7A9" stroke-width="1.5"/>
+                    <circle cx="32" cy="94" r="4.5" fill="#F7E7A9"/>
+                </svg>
+
+                <svg class="w-10 h-32 sm:w-14 sm:h-48 text-templeGold/40" viewBox="0 0 60 200" fill="currentColor">
+                    <rect x="10" y="0" width="40" height="10" rx="2"/>
+                    <rect x="15" y="12" width="30" height="8"/>
+                    <rect x="20" y="22" width="20" height="150"/>
+                    <circle cx="30" cy="60" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="30" cy="130" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <rect x="12" y="175" width="36" height="12"/>
+                </svg>
+            </div>
+
+            <div class="my-auto flex justify-start pl-1 opacity-25 pointer-events-none">
+                <svg class="w-36 h-72 sm:w-56 sm:h-96 text-templeGold" viewBox="0 0 100 200" fill="none" stroke="currentColor">
+                    <path d="M0 10 A90 90 0 0 1 0 190" stroke-width="1.5"/>
+                    <path d="M0 30 A70 70 0 0 1 0 170" stroke-width="1" stroke-dasharray="3 3"/>
+                    <path d="M0 50 A50 50 0 0 1 0 150" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <div class="text-left pl-2 sm:pl-6 pb-2">
+                <p class="font-cinzel text-xs sm:text-sm text-templeGold/80 tracking-widest">03 • 12 • 2026</p>
+            </div>
+        </div>
+
+        <!-- Center Sacred Kalasham & Ceremonial Seal Button -->
+        <div id="gateCenterSeal" class="absolute inset-0 flex flex-col items-center justify-center px-4 text-center z-20">
+            <div class="bg-banarasiCrimson/95 border-2 border-templeGold rounded-3xl px-6 py-8 sm:px-10 sm:py-10 shadow-[0_0_70px_rgba(0,0,0,0.9)] max-w-md w-full backdrop-blur-md">
+                
+                <div class="w-20 h-20 mx-auto mb-3 rounded-full border border-templeGold/80 bg-gradient-to-b from-kanchiRed to-banarasiCrimson flex items-center justify-center shadow-inner">
+                    <svg class="w-12 h-12 text-templeGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M22 34 C15 40, 18 54, 32 54 C46 54, 49 40, 42 34 Z" fill="rgba(212,175,55,0.28)"/>
+                        <rect x="25" y="29" width="14" height="5" rx="2" fill="#D4AF37"/>
+                        <circle cx="32" cy="22" r="6.5" fill="rgba(247,231,169,0.35)"/>
+                        <path d="M25 27 Q15 19 13 25 M39 27 Q49 19 51 25 M32 15 Q32 8 32 12" stroke-linecap="round"/>
+                        <path d="M32 40 V48 M28 44 H36 M32 40 H35 M32 48 H29 M28 44 V41 M36 44 V47" stroke-width="1.4" stroke="#F7E7A9"/>
+                    </svg>
+                </div>
+
+                <p class="font-telugu text-sm sm:text-base text-templeGold font-semibold tracking-wide">
+                    శ్రీ గర్జిలింగేశ్వర స్వామి ప్రసన్నః
+                </p>
+                <h1 class="font-telugu text-2xl sm:text-3xl font-extrabold gold-foil mt-1">
+                    జంగ్లి వారి పెండ్లిపిలుపు
+                </h1>
+                <p class="font-cinzel text-xs sm:text-sm text-brightGold/90 tracking-[0.2em] uppercase mt-1">
+                    Ajay Kumar &amp; Manasvi • వివాహ ఆహ్వాన పత్రిక
+                </p>
+
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-templeGold to-transparent mx-auto my-5"></div>
+
+                <button onclick="openRoyalGate()" class="btn-gold-foil w-full py-3.5 px-6 rounded-full font-bold text-sm sm:text-base shadow-2xl flex items-center justify-center gap-2.5 cursor-pointer group">
+                    <span class="font-telugu text-base sm:text-lg">శుభ ఆహ్వానం</span>
+                    <span class="text-banarasiCrimson/60">•</span>
+                    <span class="font-playfair tracking-wide">Wedding Invitation</span>
+                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+
+                <p class="text-[11px] text-brightGold/65 mt-3 font-cormorant italic">
+                    Tap to unveil the wedding invitation &amp; auspicious temple music
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOP FLOATING BILINGUAL SWITCHER BAR                                   -->
+    <!-- ===================================================================== -->
+    <nav class="fixed top-0 inset-x-0 z-40 px-3 py-2.5 sm:px-6 pointer-events-none">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="#top" class="pointer-events-auto bg-banarasiCrimson/90 backdrop-blur-md border border-templeGold/60 px-3.5 py-1.5 rounded-full text-brightGold font-cinzel text-xs sm:text-sm tracking-widest shadow-lg">
+                A <span class="text-templeGold">&amp;</span> M • 2026
+            </a>
+
+            <div class="pointer-events-auto bg-banarasiCrimson/95 backdrop-blur-md border border-templeGold/70 rounded-full p-1 shadow-xl flex items-center text-xs sm:text-sm">
+                <button onclick="setLanguage('both')" id="lang-btn-both" class="px-3 py-1 rounded-full font-semibold bg-templeGold text-banarasiCrimson shadow transition-all cursor-pointer">
+                    Bilingual
+                </button>
+                <button onclick="setLanguage('te')" id="lang-btn-te" class="px-3 py-1 rounded-full font-telugu text-brightGold hover:text-white transition-all cursor-pointer">
+                    తెలుగు
+                </button>
+                <button onclick="setLanguage('en')" id="lang-btn-en" class="px-3 py-1 rounded-full font-playfair text-brightGold hover:text-white transition-all cursor-pointer">
+                    English
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- SLEEK FLOATING BOTTOM-RIGHT GOLD PILL AUDIO PLAYER                    -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)]">
+        <div class="bg-banarasiCrimson/95 backdrop-blur-md border border-templeGold/80 rounded-full px-3.5 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.45)] flex items-center gap-2.5 sm:gap-3 text-brightGold">
+            
+            <button id="audioPlayPauseBtn" onclick="toggleAudioPlayback()" aria-label="Play or Pause Wedding Music" class="w-9 h-9 rounded-full bg-gradient-to-br from-brightGold to-templeGold text-banarasiCrimson flex items-center justify-center shadow hover:scale-105 transition-transform shrink-0 cursor-pointer">
+                <svg id="playIconSvg" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="pauseIconSvg" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+
+            <div class="flex flex-col leading-tight pr-1">
+                <span id="audioTrackTitle" class="font-playfair text-[11px] sm:text-xs font-bold text-brightGold tracking-wide">
+                    Mangala Vadya • Wedding Music
+                </span>
+                <div class="flex items-center gap-2">
+                    <span id="audioStatusLabel" class="text-[10px] sm:text-[11px] text-templeGold">
+                        wedding-music.mp3
+                    </span>
+                    <span class="text-templeGold/40 text-[10px]">|</span>
+                    <label for="customSongInput" class="text-[10px] sm:text-[11px] text-brightGold/90 hover:text-white underline cursor-pointer">
+                        Test MP3 🎵
+                    </label>
+                    <input id="customSongInput" type="file" accept="audio/*" onchange="loadLocalWeddingMP3(event)" class="hidden">
+                </div>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-1.5 pl-1 border-l border-templeGold/30">
+                <svg class="w-3.5 h-3.5 text-templeGold" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                <input id="volumeSlider" type="range" min="0" max="100" value="80" oninput="updateMasterVolume(this.value)" aria-label="Music Volume" class="gold-slider w-16">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WEDDING INVITATION CONTENT                                       -->
+    <!-- ===================================================================== -->
+    <main id="top" class="relative z-10">
+
+        <!-- ================================================================= -->
+        <!-- SECTION 1: HERO BANARASI SILK INVOCATION & COUPLE CREST           -->
+        <!-- ================================================================= -->
+        <section class="banarasi-silk relative pt-24 pb-20 sm:pt-32 sm:pb-28 px-4 overflow-hidden border-b-4 border-templeGold">
+            
+            <!-- Rotating Sacred Mandala Watermark -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15">
+                <svg class="w-[540px] h-[540px] sm:w-[780px] sm:h-[780px] text-templeGold animate-mandala" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+                    <circle cx="100" cy="100" r="95" stroke-width="0.6" stroke-dasharray="4 3"/>
+                    <circle cx="100" cy="100" r="80" stroke-width="0.8"/>
+                    <circle cx="100" cy="100" r="62" stroke-width="0.5" stroke-dasharray="2 2"/>
+                    <circle cx="100" cy="100" r="44" stroke-width="0.8"/>
+                    <polygon points="100,8 192,100 100,192 8,100" stroke-width="0.6"/>
+                    <polygon points="35,35 165,35 165,165 35,165" stroke-width="0.6"/>
+                    <polygon points="100,20 170,140 30,140" stroke-width="0.6"/>
+                    <polygon points="100,180 170,60 30,60" stroke-width="0.6"/>
+                </svg>
+            </div>
+
+            <!-- Decorative Mango Leaf & Marigold Toran Header -->
+            <div class="max-w-4xl mx-auto relative z-10 text-center">
+                
+                <!-- Sacred Deity Invocation -->
+                <div class="reveal inline-block px-6 py-2 rounded-full border border-templeGold/50 bg-banarasiCrimson/70 backdrop-blur-sm mb-5">
+                    <p class="lang-te font-telugu text-sm sm:text-lg text-brightGold font-semibold tracking-wide">
+                        శ్రీరస్తు! &nbsp; శ్రీ గర్జిలింగేశ్వర స్వామి ప్రసన్నః &nbsp; శుభమస్తు!!
+                    </p>
+                    <p class="lang-en font-playfair text-xs sm:text-sm text-templeGold tracking-[0.2em] uppercase mt-0.5">
+                        Srirastu • Sri Garjilingeshwara Swamy Prasannah • Subhamastu
+                    </p>
+                </div>
+
+                <!-- Sacred Sanskrit Wedding Sloka -->
+                <div class="reveal max-w-2xl mx-auto mb-8">
+                    <p class="lang-te font-telugu text-sm sm:text-base text-brightGold/90 italic leading-relaxed">
+                        శ్లో॥ కళ్యాణమంటపారూఢౌ । పార్వతీపరమేశ్వరౌ ।<br>
+                        దివ్యాలంకరణోపేతౌ । రక్షితాంచ వధూవరౌ ॥
+                    </p>
+                    <p class="lang-en font-cormorant text-sm sm:text-base text-brightGold/75 italic mt-1">
+                        “May Lord Parameshwara and Goddess Parvati, adorned in divine splendor upon the sacred wedding pavilion, bless and protect the bride and groom.”
+                    </p>
+                </div>
+
+                <!-- Lord Shiva & Goddess Parvati Blessing Medallion -->
+                <div class="reveal w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 rounded-full border-2 border-templeGold bg-gradient-to-b from-kanchiRed to-banarasiCrimson flex items-center justify-center shadow-[0_0_35px_rgba(212,175,55,0.4)]">
+                    <svg class="w-16 h-16 sm:w-20 sm:h-20 text-templeGold" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <!-- Sacred Trident (Trishul) & Crescent -->
+                        <path d="M40 10 V68" stroke-width="2" stroke="#F7E7A9"/>
+                        <path d="M28 24 C28 14, 34 12, 34 22 V30 C34 34, 46 34, 46 30 V22 C46 12, 52 14, 52 24" stroke-width="1.8" stroke="#F7E7A9"/>
+                        <!-- Damaru -->
+                        <polygon points="32,38 48,44 32,44 48,38" fill="rgba(212,175,55,0.35)" stroke="#D4AF37"/>
+                        <!-- Sacred Tripundra & Tilak -->
+                        <path d="M30 52 Q40 50 50 52 M31 56 Q40 54 49 56 M32 60 Q40 58 48 60" stroke="#F7E7A9" stroke-width="1.4"/>
+                        <circle cx="40" cy="56" r="2.2" fill="#E59F1C"/>
+                    </svg>
+                </div>
+
+                <!-- Main Family Wedding Title -->
+                <div class="reveal">
+                    <p class="font-cinzel text-xs sm:text-sm tracking-[0.35em] text-templeGold uppercase mb-2">
+                        వివాహ ఆహ్వాన పత్రిక • Wedding Invitation
+                    </p>
+                    <h1 class="lang-te font-telugu text-4xl sm:text-6xl font-extrabold gold-foil leading-tight py-1">
+                        జంగ్లి వారి పెండ్లిపిలుపు
+                    </h1>
+                    <h2 class="lang-en font-cinzel text-2xl sm:text-4xl font-bold text-brightGold tracking-wider mt-1">
+                        Jangli Family Wedding Invitation
+                    </h2>
+                </div>
+
+                <!-- Ornamental Gold Divider -->
+                <div class="reveal flex items-center justify-center gap-3 my-8">
+                    <span class="w-16 sm:w-28 h-px bg-gradient-to-r from-transparent to-templeGold"></span>
+                    <span class="text-templeGold text-xl">❖</span>
+                    <span class="w-16 sm:w-28 h-px bg-gradient-to-l from-transparent to-templeGold"></span>
+                </div>
+
+                <!-- Bride & Groom Grand Display -->
+                <div class="reveal max-w-3xl mx-auto filigree-card-crimson rounded-3xl p-6 sm:p-10">
+                    <div class="grid grid-cols-1 md:grid-cols-11 items-center gap-6">
+                        
+                        <!-- Groom -->
+                        <div class="md:col-span-5 text-center">
+                            <span class="inline-block text-xs uppercase tracking-[0.25em] text-templeGold font-cinzel mb-1">
+                                వరుడు • The Groom
+                            </span>
+                            <h3 class="lang-te font-telugu text-2xl sm:text-3xl font-extrabold gold-foil leading-snug">
+                                చి॥ జంగ్లి అజయ్‌కుమార్
+                            </h3>
+                            <p class="lang-en font-playfair text-xl sm:text-2xl font-bold text-brightGold mt-1">
+                                Chi. Jangli Ajay Kumar
+                            </p>
+                        </div>
+
+                        <!-- Center Sacred Weds Emblem -->
+                        <div class="md:col-span-1 flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-full border border-templeGold bg-kanchiRed flex items-center justify-center shadow-lg">
+                                <span class="font-cinzel text-lg font-bold text-brightGold">&amp;</span>
+                            </div>
+                        </div>
+
+                        <!-- Bride -->
+                        <div class="md:col-span-5 text-center">
+                            <span class="inline-block text-xs uppercase tracking-[0.25em] text-templeGold font-cinzel mb-1">
+                                వధువు • The Bride
+                            </span>
+                            <h3 class="lang-te font-telugu text-2xl sm:text-3xl font-extrabold gold-foil leading-snug">
+                                చి॥ కు॥ సౌ॥ మానస్వి
+                            </h3>
+                            <p class="lang-en font-playfair text-xl sm:text-2xl font-bold text-brightGold mt-1">
+                                Chi. Ku. Sou. Manasvi
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Sumuhurtham Date Ribbon -->
+                    <div class="mt-8 pt-6 border-t border-templeGold/30 text-center">
+                        <p class="lang-te font-telugu text-base sm:text-xl text-brightGold font-semibold">
+                            తేది: <span class="text-templeGold font-bold">03-12-2026</span> గురువారం, ఉదయం గం॥ <span class="text-templeGold font-bold">8-30</span> ని॥ల నుండి <span class="text-templeGold font-bold">9-10</span> ని॥ల వరకు
+                        </p>
+                        <p class="lang-en font-playfair text-sm sm:text-base text-brightGold/85 mt-1">
+                            Thursday, 3rd December 2026 • Sumuhurtham: 8:30 AM to 9:10 AM
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION 2: FAMILY LINEAGE (GROOM & BRIDE PARENTS)                 -->
+        <!-- ================================================================= -->
+        <section class="py-16 sm:py-24 px-4 max-w-6xl mx-auto">
+            <div class="reveal text-center mb-12">
+                <span class="font-cinzel text-xs tracking-[0.3em] text-antiqueGold uppercase">
+                    Sacred Union of Two Families
+                </span>
+                <h2 class="lang-te font-telugu text-3xl sm:text-4xl font-bold text-banarasiCrimson mt-1">
+                    వధూవరుల వంశావళి
+                </h2>
+                <h3 class="lang-en font-playfair text-xl sm:text-2xl font-semibold text-royalMaroon mt-1">
+                    Groom &amp; Bride Family Lineage
+                </h3>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-templeGold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Groom's Family Card -->
+                <div class="reveal filigree-card rounded-3xl p-7 sm:p-10 text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-banarasiCrimson text-templeGold border border-templeGold flex items-center justify-center shadow-md">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L12 3z"/></svg>
+                        </div>
+                        <span class="font-cinzel text-xs tracking-[0.25em] text-antiqueGold uppercase">
+                            వరపక్షము • Groom’s Side
+                        </span>
+                        <h3 class="lang-te font-telugu text-2xl sm:text-3xl font-bold text-banarasiCrimson mt-2">
+                            చి॥ జంగ్లి అజయ్‌కుమార్
+                        </h3>
+                        <p class="lang-en font-playfair text-xl font-bold text-royalMaroon">
+                            Chi. Jangli Ajay Kumar
+                        </p>
+
+                        <div class="w-16 h-px bg-templeGold/60 mx-auto my-5"></div>
+
+                        <div class="space-y-3 text-base sm:text-lg">
+                            <p class="lang-te font-telugu text-banarasiCrimson/90 leading-relaxed">
+                                <span class="font-semibold text-kanchiRed">కీ॥శే॥ జంగ్లి వెంకమ్మ &amp; కీ॥శే॥ జంగ్లి నాగన్న</span> గార్ల మనుమడు
+                            </p>
+                            <p class="lang-en font-cormorant text-banarasiCrimson/80 italic">
+                                Grandson of Late Smt. Jangli Venkamma &amp; Late Sri Jangli Naganna
+                            </p>
+
+                            <p class="lang-te font-telugu text-banarasiCrimson font-semibold leading-relaxed pt-2">
+                                మా ప్రథమ పుత్రుడు<br>
+                                <span class="text-kanchiRed">శ్రీమతి జంగ్లి భాగ్యమ్మ &amp; కీ॥శే॥ జంగ్లి విరూపాక్షి</span> గార్ల కుమారుడు
+                            </p>
+                            <p class="lang-en font-cormorant text-banarasiCrimson/85">
+                                Eldest Son of <strong>Smt. Jangli Bhagyamma &amp; Late Sri Jangli Virupakshi</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-templeGold/30">
+                        <p class="lang-te font-telugu text-sm text-antiqueGold font-semibold">
+                            మద్దికెల గ్రామము, మండలము, కర్నూలు జిల్లా
+                        </p>
+                        <p class="lang-en font-cormorant text-sm text-antiqueGold">
+                            Maddikera Village &amp; Mandal, Kurnool District
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bride's Family Card -->
+                <div class="reveal filigree-card rounded-3xl p-7 sm:p-10 text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-banarasiCrimson text-templeGold border border-templeGold flex items-center justify-center shadow-md">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        </div>
+                        <span class="font-cinzel text-xs tracking-[0.25em] text-antiqueGold uppercase">
+                            కన్యాపక్షము • Bride’s Side
+                        </span>
+                        <h3 class="lang-te font-telugu text-2xl sm:text-3xl font-bold text-banarasiCrimson mt-2">
+                            చి॥ కు॥ సౌ॥ మానస్వి
+                        </h3>
+                        <p class="lang-en font-playfair text-xl font-bold text-royalMaroon">
+                            Chi. Ku. Sou. Manasvi
+                        </p>
+
+                        <div class="w-16 h-px bg-templeGold/60 mx-auto my-5"></div>
+
+                        <div class="space-y-3 text-base sm:text-lg">
+                            <p class="lang-te font-telugu text-banarasiCrimson font-semibold leading-relaxed">
+                                <span class="text-kanchiRed">శ్రీమతి అనిత &amp; శ్రీ రామాంజనేయులు</span> గార్ల ప్రథమ పుత్రిక
+                            </p>
+                            <p class="lang-en font-cormorant text-banarasiCrimson/85">
+                                Eldest Daughter of <strong>Smt. Anitha &amp; Sri Ramanjaneyulu</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-templeGold/30">
+                        <p class="lang-te font-telugu text-sm text-antiqueGold font-semibold">
+                            గుంతకల్లు పట్టణ వాస్తవ్యులు, గుంతకల్లు మండలము, అనంతపురము జిల్లా
+                        </p>
+                        <p class="lang-en font-cormorant text-sm text-antiqueGold">
+                            Residents of Guntakal Town &amp; Mandal, Anantapuramu District
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION 3: AUSPICIOUS TIMINGS, ARRIVAL NOTE & LIVE COUNTDOWN      -->
+        <!-- ================================================================= -->
+        <section class="banarasi-silk py-16 sm:py-24 px-4 border-y-4 border-templeGold text-brightGold">
+            <div class="max-w-5xl mx-auto">
+                
+                <div class="reveal text-center mb-12">
+                    <span class="font-cinzel text-xs tracking-[0.3em] text-templeGold uppercase">
+                        Auspicious Muhurtham &amp; Schedule
+                    </span>
+                    <h2 class="lang-te font-telugu text-3xl sm:text-4xl font-bold gold-foil mt-1">
+                        శుభ ముహూర్త వివరాలు
+                    </h2>
+                    <h3 class="lang-en font-playfair text-xl sm:text-2xl text-brightGold/90 mt-1">
+                        Wedding Schedule &amp; Countdown
+                    </h3>
+                </div>
+
+                <!-- Live Countdown Boxes -->
+                <div class="reveal grid grid-cols-4 gap-3 sm:gap-6 max-w-2xl mx-auto mb-14">
+                    <div class="bg-banarasiCrimson/90 border border-templeGold/70 rounded-2xl p-3 sm:p-5 text-center shadow-xl">
+                        <span id="cd-days" class="font-cinzel text-2xl sm:text-4xl font-bold gold-foil block">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-widest text-brightGold/75">Days</span>
+                    </div>
+                    <div class="bg-banarasiCrimson/90 border border-templeGold/70 rounded-2xl p-3 sm:p-5 text-center shadow-xl">
+                        <span id="cd-hours" class="font-cinzel text-2xl sm:text-4xl font-bold gold-foil block">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-widest text-brightGold/75">Hours</span>
+                    </div>
+                    <div class="bg-banarasiCrimson/90 border border-templeGold/70 rounded-2xl p-3 sm:p-5 text-center shadow-xl">
+                        <span id="cd-minutes" class="font-cinzel text-2xl sm:text-4xl font-bold gold-foil block">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-widest text-brightGold/75">Minutes</span>
+                    </div>
+                    <div class="bg-banarasiCrimson/90 border border-templeGold/70 rounded-2xl p-3 sm:p-5 text-center shadow-xl">
+                        <span id="cd-seconds" class="font-cinzel text-2xl sm:text-4xl font-bold gold-foil block">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-widest text-brightGold/75">Seconds</span>
+                    </div>
+                </div>
+
+                <!-- Arrival Notice & Main Sumuhurtham Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Special Arrival Note (Dec 2, 2026) -->
+                    <div class="reveal filigree-card-crimson rounded-3xl p-7 sm:p-8 text-center">
+                        <span class="inline-block px-4 py-1 rounded-full bg-templeGold/20 border border-templeGold/60 text-templeGold text-xs font-cinzel tracking-widest uppercase mb-3">
+                            గమనిక • Important Arrival Note
+                        </span>
+                        <h4 class="lang-te font-telugu text-xl sm:text-2xl font-bold text-brightGold">
+                            తేది: 02-12-2026 బుధవారము
+                        </h4>
+                        <p class="lang-en font-playfair text-lg font-semibold text-templeGold mt-0.5">
+                            Wednesday, 2nd December 2026
+                        </p>
+                        <div class="w-16 h-px bg-templeGold/40 mx-auto my-4"></div>
+                        <p class="lang-te font-telugu text-base sm:text-lg text-brightGold/95 leading-relaxed">
+                            ఉదయం మద్దికెల గ్రామం చేరవలెను.
+                        </p>
+                        <p class="lang-en font-cormorant text-base text-brightGold/80 italic mt-1">
+                            Guests are kindly requested to arrive at Maddikera Village by Wednesday morning.
+                        </p>
+                    </div>
+
+                    <!-- Main Sumuhurtham (Dec 3, 2026) -->
+                    <div class="reveal filigree-card-crimson rounded-3xl p-7 sm:p-8 text-center">
+                        <span class="inline-block px-4 py-1 rounded-full bg-templeGold/20 border border-templeGold/60 text-templeGold text-xs font-cinzel tracking-widest uppercase mb-3">
+                            మాంగళ్యధారణ • Sumuhurtham
+                        </span>
+                        <h4 class="lang-te font-telugu text-xl sm:text-2xl font-bold text-brightGold">
+                            తేది: 03-12-2026 గురువారం
+                        </h4>
+                        <p class="lang-en font-playfair text-lg font-semibold text-templeGold mt-0.5">
+                            Thursday, 3rd December 2026
+                        </p>
+                        <div class="w-16 h-px bg-templeGold/40 mx-auto my-4"></div>
+                        <p class="lang-te font-telugu text-sm sm:text-base text-brightGold/90 leading-relaxed">
+                            స్వస్తిశ్రీ పరాభవ నామ సం॥ కార్తీక మాసం కృష్ణ దశమి<br>
+                            <strong class="text-templeGold">ఉదయం గం॥ 8-30 ని॥ల నుండి 9-10 ని॥ల వరకు</strong><br>
+                            ధనుర్లగ్న శుభపుష్కరాంశమందు మాంగళ్యధారణ
+                        </p>
+                        <p class="lang-en font-cormorant text-sm sm:text-base text-brightGold/80 italic mt-2">
+                            Between 8:30 AM and 9:10 AM in auspicious Dhanur Lagnam
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Save to Calendar & WhatsApp Share Actions -->
+                <div class="reveal flex flex-wrap items-center justify-center gap-4 mt-10">
+                    <button onclick="downloadCalendarICS()" class="btn-gold-foil px-6 py-3 rounded-full font-bold text-sm flex items-center gap-2 cursor-pointer">
+                        <span>📅</span>
+                        <span>Save Date to Calendar (.ics)</span>
+                    </button>
+                    <button onclick="shareInvitationWhatsApp()" class="btn-crimson-zari px-6 py-3 rounded-full font-bold text-sm flex items-center gap-2 cursor-pointer">
+                        <span>📲</span>
+                        <span>Share Invitation on WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION 4: KALYANA VEDIKA (TEMPLE VENUE & GOOGLE MAPS)            -->
+        <!-- ================================================================= -->
+        <section class="py-16 sm:py-24 px-4 max-w-4xl mx-auto">
+            <div class="reveal filigree-card rounded-3xl p-8 sm:p-12 text-center">
+                
+                <!-- Temple Gopuram Icon -->
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-banarasiCrimson text-templeGold border-2 border-templeGold flex items-center justify-center shadow-lg">
+                    <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M14 54 H50 M18 54 V36 H46 V54 M22 36 L26 20 H38 L42 36 M28 20 L32 10 L36 20" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M29 54 V44 H35 V54" fill="rgba(212,175,55,0.3)"/>
+                    </svg>
+                </div>
+
+                <span class="font-cinzel text-xs tracking-[0.3em] text-antiqueGold uppercase">
+                    Kalyana Vedika • Sacred Venue
+                </span>
+                <h2 class="lang-te font-telugu text-3xl sm:text-4xl font-extrabold text-banarasiCrimson mt-1">
+                    కళ్యాణ వేదిక
+                </h2>
+
+                <div class="w-20 h-px bg-templeGold mx-auto my-5"></div>
+
+                <h3 class="lang-te font-telugu text-2xl sm:text-3xl font-bold text-kanchiRed leading-snug">
+                    శ్రీ బుగ్గసంఘమేశ్వర స్వామి దేవాలయం
+                </h3>
+                <p class="lang-te font-telugu text-lg sm:text-xl text-banarasiCrimson font-semibold mt-1">
+                    మద్దికెల సమీపంలో, కర్నూలు జిల్లా
+                </p>
+
+                <p class="lang-en font-playfair text-xl sm:text-2xl font-bold text-royalMaroon mt-3">
+                    Sri Bugga Sangameshwara Swamy Temple
+                </p>
+                <p class="lang-en font-cormorant text-base sm:text-lg text-banarasiCrimson/80">
+                    Near Maddikera Village &amp; Mandal, Kurnool District, Andhra Pradesh
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Sri+Bugga+Sangameshwara+Swamy+Temple+Maddikera+Kurnool" target="_blank" rel="noopener noreferrer" class="btn-crimson-zari px-7 py-3.5 rounded-full font-bold text-sm sm:text-base inline-flex items-center gap-2">
+                        <span>📍</span>
+                        <span>Open Temple Location in Google Maps</span>
+                    </a>
+                    <button onclick="copyVenueText()" class="px-6 py-3.5 rounded-full border border-templeGold text-banarasiCrimson hover:bg-templeGold/15 font-semibold text-sm transition-colors cursor-pointer">
+                        Copy Address
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION 5: HOSTS, ORGANIZERS & CONTACT NUMBERS                    -->
+        <!-- ================================================================= -->
+        <footer class="banarasi-silk pt-16 pb-28 px-4 border-t-4 border-templeGold text-brightGold">
+            <div class="max-w-5xl mx-auto text-center">
+                
+                <div class="reveal mb-12">
+                    <span class="font-cinzel text-xs tracking-[0.3em] text-templeGold uppercase">
+                        With Best Compliments &amp; Warm Regards
+                    </span>
+                    <h2 class="lang-te font-telugu text-3xl sm:text-4xl font-bold gold-foil mt-1">
+                        ఆహ్వానించువారు
+                    </h2>
+                    <h3 class="lang-en font-playfair text-xl text-brightGold/85">
+                        Cordially Invited By
+                    </h3>
+
+                    <div class="mt-6 max-w-2xl mx-auto filigree-card-crimson rounded-3xl p-6 sm:p-8">
+                        <p class="lang-te font-telugu text-2xl sm:text-3xl font-extrabold text-brightGold leading-relaxed">
+                            శ్రీమతి జంగ్లి భాగ్యమ్మ<br>
+                            కీ॥శే॥ జంగ్లి విరూపాక్షి
+                        </p>
+                        <p class="lang-en font-playfair text-lg sm:text-xl font-semibold text-templeGold mt-2">
+                            Smt. Jangli Bhagyamma &amp; Late Sri Jangli Virupakshi
+                        </p>
+
+                        <div class="w-16 h-px bg-templeGold/40 mx-auto my-5"></div>
+
+                        <p class="lang-te font-telugu text-base sm:text-lg text-brightGold/90">
+                            <span class="text-templeGold font-semibold">కార్యదర్శులు:</span> జంగ్లి బ్రదర్స్ &amp; సమస్త బంధుమిత్రులు
+                        </p>
+                        <p class="lang-en font-cormorant text-sm sm:text-base text-brightGold/75 italic mt-1">
+                            Organizers: Jangli Brothers &amp; All Relatives and Friends
+                        </p>
+
+                        <!-- Click-to-Call Phone Numbers -->
+                        <div class="mt-6 pt-5 border-t border-templeGold/30">
+                            <p class="text-xs uppercase tracking-widest text-templeGold font-cinzel mb-3">
+                                Contact Numbers • సంప్రదించవలసిన ఫోన్ నంబర్లు
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center gap-3">
+                                <a href="tel:+919160865187" class="btn-gold-foil px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+                                    <span>📞</span> 91608 65187
+                                </a>
+                                <a href="tel:+919989462182" class="btn-gold-foil px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+                                    <span>📞</span> 99894 62182
+                                </a>
+                                <a href="tel:+918317528790" class="btn-gold-foil px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+                                    <span>📞</span> 83175 28790
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-28 h-px bg-gradient-to-r from-transparent via-templeGold to-transparent mx-auto my-8"></div>
+
+                <p class="font-telugu text-sm text-templeGold/85">
+                    శ్రీ గర్జిలింగేశ్వర స్వామి వారి కృపాకటాక్షములతో సర్వదా శుభమస్తు!
+                </p>
+                <p class="font-cinzel text-xs text-brightGold/60 tracking-widest mt-2">
+                    AJAY KUMAR &amp; MANASVI • DECEMBER 3, 2026
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: COMPLETE INVITATION INTERACTIVITY & GITHUB MP3 PLAYER     -->
+    <!-- ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. SAFE TOAST MESSAGE SYSTEM (NO alert() OR confirm())
+         * ------------------------------------------------------------------- */
+        let toastTimer = null;
+        function showToast(message) {
+            const box = document.getElementById('toastBox');
+            const textEl = document.getElementById('toastText');
+            if (!box || !textEl) return;
+
+            textEl.textContent = message;
+            box.classList.remove('opacity-0', '-translate-y-3');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-3');
+            }, 3400);
+        }
+
+        /* -------------------------------------------------------------------
+         * 2. VELVET & GOLD-LEAF GATEFOLD CURTAIN REVEAL
+         * ------------------------------------------------------------------- */
+        function openRoyalGate() {
+            const overlay = document.getElementById('gatefoldOverlay');
+            if (overlay) {
+                overlay.classList.add('opened');
+            }
+            // Start playing ./wedding-music.mp3 on user gesture
+            startAuspiciousRaga();
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. HOSTED GITHUB / NETLIFY MP3 WEDDING AUDIO PLAYER
+         *    Automatically plays "./wedding-music.mp3" from your GitHub repo!
+         * ------------------------------------------------------------------- */
+        const HOSTED_WEDDING_MP3 = './wedding-music.mp3';
+
+        class HostedWeddingAudioPlayer {
+            constructor() {
+                this.isPlaying = false;
+                this.volume = 0.80;
+                this.audio = new Audio(HOSTED_WEDDING_MP3);
+                this.audio.loop = true;
+                this.audio.preload = 'auto';
+                this.audio.volume = this.volume;
+
+                this.audio.addEventListener('error', () => {
+                    const statusEl = document.getElementById('audioStatusLabel');
+                    if (statusEl) {
+                        statusEl.textContent = 'Upload wedding-music.mp3 to GitHub';
+                    }
+                });
+            }
+
+            loadLocalFile(file) {
+                if (!file) return;
+                this.audio.pause();
+                const blobUrl = URL.createObjectURL(file);
+                this.audio = new Audio(blobUrl);
+                this.audio.loop = true;
+                this.audio.volume = this.volume;
+
+                const cleanName = file.name.replace(/\.[^/.]+$/, '');
+                const titleEl = document.getElementById('audioTrackTitle');
+                const statusEl = document.getElementById('audioStatusLabel');
+                if (titleEl) titleEl.textContent = '🎵 ' + cleanName.slice(0, 28);
+                if (statusEl) statusEl.textContent = 'Local Preview';
+
+                this.isPlaying = false;
+                this.start();
+                showToast('Playing: ' + cleanName);
+            }
+
+            start() {
+                if (this.isPlaying) return;
+                this.audio.volume = this.volume;
+                this.audio.play()
+                    .then(() => {
+                        this.isPlaying = true;
+                        updatePlayerUI(true);
+                    })
+                    .catch(() => {
+                        this.isPlaying = false;
+                        updatePlayerUI(false);
+                        showToast('Upload wedding-music.mp3 in GitHub or tap Test MP3');
+                    });
+            }
+
+            stop() {
+                this.audio.pause();
+                this.isPlaying = false;
+                updatePlayerUI(false);
+            }
+
+            setVolume(val) {
+                this.volume = Math.min(1, Math.max(0, val));
+                this.audio.volume = this.volume;
+            }
+        }
+
+        const ragaPlayer = new HostedWeddingAudioPlayer();
+
+        function startAuspiciousRaga() {
+            ragaPlayer.start();
+        }
+
+        function toggleAudioPlayback() {
+            if (ragaPlayer.isPlaying) {
+                ragaPlayer.stop();
+                showToast('Wedding Music Paused');
+            } else {
+                ragaPlayer.start();
+            }
+        }
+
+        function loadLocalWeddingMP3(event) {
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (file) {
+                ragaPlayer.loadLocalFile(file);
+            }
+        }
+
+        function updateMasterVolume(sliderVal) {
+            const normalized = Math.max(0, Number(sliderVal) / 100);
+            ragaPlayer.setVolume(normalized);
+        }
+
+        function updatePlayerUI(playing) {
+            const playIcon = document.getElementById('playIconSvg');
+            const pauseIcon = document.getElementById('pauseIconSvg');
+            if (!playIcon || !pauseIcon) return;
+
+            if (playing) {
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            } else {
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            }
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. BILINGUAL LANGUAGE SWITCHER (BILINGUAL / తెలుగు / ENGLISH)
+         * ------------------------------------------------------------------- */
+        function setLanguage(mode) {
+            document.body.setAttribute('data-lang', mode);
+            ['both', 'te', 'en'].forEach((id) => {
+                const btn = document.getElementById('lang-btn-' + id);
+                if (!btn) return;
+                if (id === mode) {
+                    btn.classList.add('bg-templeGold', 'text-banarasiCrimson', 'shadow', 'font-semibold');
+                    btn.classList.remove('text-brightGold');
+                } else {
+                    btn.classList.remove('bg-templeGold', 'text-banarasiCrimson', 'shadow', 'font-semibold');
+                    btn.classList.add('text-brightGold');
+                }
+            });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. LIVE COUNTDOWN TIMER TO DEC 3, 2026 AT 8:30 AM IST
+         * ------------------------------------------------------------------- */
+        function startCountdown() {
+            const targetDate = new Date('2026-12-03T08:30:00+05:30').getTime();
+
+            function updateTimer() {
+                const now = Date.now();
+                const diff = Math.max(0, targetDate - now);
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                const dEl = document.getElementById('cd-days');
+                const hEl = document.getElementById('cd-hours');
+                const mEl = document.getElementById('cd-minutes');
+                const sEl = document.getElementById('cd-seconds');
+
+                if (dEl) dEl.textContent = String(days).padStart(2, '0');
+                if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+                if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+                if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. SAVE TO CALENDAR (.ICS), COPY VENUE & WHATSAPP SHARE
+         * ------------------------------------------------------------------- */
+        function downloadCalendarICS() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Jangli Family Wedding//EN',
+                'BEGIN:VEVENT',
+                'UID:ajay-weds-manasvi-20261203@jangliwedding',
+                'DTSTAMP:20261130T080000Z',
+                'DTSTART:20261203T030000Z',
+                'DTEND:20261203T053000Z',
+                'SUMMARY:Wedding: Jangli Ajay Kumar & Manasvi',
+                'DESCRIPTION:Sumuhurtham: 8:30 AM to 9:10 AM. Sri Bugga Sangameshwara Swamy Temple, near Maddikera, Kurnool District.',
+                'LOCATION:Sri Bugga Sangameshwara Swamy Temple, Maddikera, Kurnool District, Andhra Pradesh',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Ajay-Kumar-Weds-Manasvi.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Calendar invite downloaded!');
+        }
+
+        function copyVenueText() {
+            const address = 'Sri Bugga Sangameshwara Swamy Temple, Near Maddikera Village & Mandal, Kurnool District, Andhra Pradesh';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = address;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Temple address copied to clipboard!');
+            } catch (e) {
+                showToast('Address: ' + address);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function shareInvitationWhatsApp() {
+            const shareText = [
+                '🙏 *శ్రీ గర్జిలింగేశ్వర స్వామి ప్రసన్నః* 🙏',
+                '*జంగ్లి వారి పెండ్లిపిలుపు — వివాహ ఆహ్వాన పత్రిక*',
+                '',
+                'వరుడు: *చి॥ జంగ్లి అజయ్‌కుమార్*',
+                'వధువు: *చి॥ కు॥ సౌ॥ మానస్వి*',
+                '',
+                '📅 *శుభ ముహూర్తం:* తేది 03-12-2026 గురువారం, ఉదయం 8:30 నుండి 9:10 వరకు',
+                '📍 *కళ్యాణ వేదిక:* శ్రీ బుగ్గసంఘమేశ్వర స్వామి దేవాలయం, మద్దికెల సమీపంలో, కర్నూలు జిల్లా.',
+                '',
+                '🔗 ఆహ్వాన పత్రిక చూడండి:',
+                window.location.href
+            ].join('\n');
+
+            const waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. FLOATING GOLDEN PETALS & SCROLL REVEAL ANIMATIONS
+         * ------------------------------------------------------------------- */
+        function initFloatingPetals() {
+            const canvas = document.getElementById('petalsCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const particles = Array.from({ length: 28 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: 2 + Math.random() * 3.5,
+                speedY: 0.35 + Math.random() * 0.65,
+                speedX: -0.3 + Math.random() * 0.6,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.03,
+                isGold: Math.random() > 0.35
+            }));
+
+            function animatePetals() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(p.angle) * 0.25;
+                    p.angle += p.spin;
+
+                    if (p.y > canvas.height + 10) {
+                        p.y = -10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    if (p.x > canvas.width + 10) p.x = -10;
+                    if (p.x < -10) p.x = canvas.width + 10;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.fillStyle = p.isGold ? 'rgba(212, 175, 55, 0.42)' : 'rgba(229, 159, 28, 0.35)';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                requestAnimationFrame(animatePetals);
+            }
+            animatePetals();
+        }
+
+        function initScrollReveal() {
+            const items = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            items.forEach((el) => observer.observe(el));
+        }
+
+        window.addEventListener('load', () => {
+            startCountdown();
+            initFloatingPetals();
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
